@@ -117,6 +117,10 @@ pub enum Notify {
 
 #[api(
     properties: {
+        backup: {
+            type: Notify,
+            optional: true,
+        },
         gc: {
             type: Notify,
             optional: true,
@@ -138,6 +142,9 @@ pub enum Notify {
 #[derive(Debug, Serialize, Deserialize)]
 /// Datastore notify settings
 pub struct DatastoreNotify {
+    /// Backup settings
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backup: Option<Notify>,
     /// Garbage collection settings
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gc: Option<Notify>,
